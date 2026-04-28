@@ -1,14 +1,13 @@
 // app/(app)/warehouse/[id]/page.tsx
 'use client'
 
-import { use, useState } from 'react'
+import { use, useState, useMemo } from 'react'
 import { notFound } from 'next/navigation'
 import PageHeader from '@/components/layout/PageHeader'
-import StatusFilterChips from '@/components/item/StatusFilterChips'
+import ItemFilters from '@/components/item/ItemFilters'
 import ItemRow from '@/components/item/ItemRow'
-import { getWarehouseById, getCompanyById, getItemsByWarehouse, getItemCountByStatus } from '@/lib/mock-data'
-import { filterItems } from '@/lib/item-utils'
-import type { ItemStatus } from '@/lib/mock-data'
+import { getWarehouseById, getCompanyById, getItemsByWarehouse } from '@/lib/mock-data'
+import { filterItemsAdvanced, type FilterOptions } from '@/lib/item-utils'
 
 export default function WarehousePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params)
@@ -17,9 +16,11 @@ export default function WarehousePage({ params }: { params: Promise<{ id: string
 
   const company = getCompanyById(warehouse.companyId)
   const allItems = getItemsByWarehouse(id)
-  const counts = getItemCountByStatus(id)
-  const [filter, setFilter] = useState<ItemStatus | null>(null)
-  const visibleItems = filterItems(allItems, filter)
+  const [filters, setFilters] = useState<FilterOptions>({})
+
+  const visibleItems = useMemo(() => {
+    return filterItemsAdvanced(allItems, filters)
+  }, [allItems, filters])
 
   return (
     <div>
@@ -27,20 +28,23 @@ export default function WarehousePage({ params }: { params: Promise<{ id: string
         title={warehouse.name}
         breadcrumb={company?.name}
       />
-      <div className="px-4 py-3">
-        <StatusFilterChips
-          total={counts.total}
-          counts={{ 출고예정: counts.출고예정, 수리중: counts.수리중 }}
-          selected={filter}
-          onChange={setFilter}
-        />
-      </div>
-      <div className="px-4 flex flex-col gap-2 pb-4">
+      <ItemFilters
+        items={allItems}
+        filters={filters}
+        onChange={setFilters}
+      />
+      <div className="bg-white">
+        <div className="px-4 py-2 border-b border-zinc-200">
+          <p className="text-[11px] text-zinc-500">
+            {visibleItems.length > 0 ? `${visibleItems.length}개 물건` : '결과 없음'}
+          </p>
+        </div>
         {visibleItems.length === 0 ? (
-          <p className="text-center text-sm text-slate-400 py-10">해당 상태의 물건이 없습니다</p>
+          <p className="text-center text-sm text-zinc-400 py-16">조건에 맞는 물건이 없습니다</p>
         ) : (
           visibleItems.map(item => <ItemRow key={item.id} item={item} />)
         )}
+        {visibleItems.length > 0 && <div className="h-4" />}
       </div>
     </div>
   )
