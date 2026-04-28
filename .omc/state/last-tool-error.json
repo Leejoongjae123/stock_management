@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "tool_input_preview": "{\"command\":\"cd /d \\\"D:/000.FrontEnd/270.item_management\\\" && find . -name \\\"BottomTabBar*\\\" -type f 2>/dev/null | head -5\"}",
+  "error": "Exit code 1\n/usr/bin/bash: line 1: cd: too many arguments",
+  "timestamp": "2026-04-28T11:22:48.566Z",
+  "retry_count": 1
+}

@@ -1,0 +1,13 @@
+{"t":0,"agent":"system","event":"skill_invoked","skill_name":"superpowers:finishing-a-development-branch"}
+{"t":0,"agent":"system","event":"skill_invoked","skill_name":"superpowers:subagent-driven-development"}
+{"t":0,"agent":"aa9e42e","agent_type":"general-purpose","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"ac77b8f","agent_type":"general-purpose","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"af6eee0","agent_type":"general-purpose","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"a286cb7","agent_type":"general-purpose","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"ac77b8f","agent_type":"general-purpose","event":"agent_stop","success":true,"duration_ms":23438}
+{"t":0,"agent":"ac118ea","agent_type":"general-purpose","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"ab55720","agent_type":"general-purpose","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"af6eee0","agent_type":"general-purpose","event":"agent_stop","success":true,"duration_ms":26916}
+{"t":0,"agent":"aa9e42e","agent_type":"general-purpose","event":"agent_stop","success":true,"duration_ms":49828}
+{"t":0,"agent":"a286cb7","agent_type":"general-purpose","event":"agent_stop","success":true,"duration_ms":30096}
+{"t":0,"agent":"ac118ea","agent_type":"general-purpose","event":"agent_stop","success":true,"duration_ms":29588}
