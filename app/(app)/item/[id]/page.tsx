@@ -17,8 +17,9 @@ const memoColor: Record<string, string> = {
   '수리중': 'border-l-red-400 bg-red-50 text-red-800',
 }
 
-export default function ItemDetailPage({ params }: { params: { id: string } }) {
-  const item = getItemById(params.id)
+export default async function ItemDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params
+  const item = getItemById(id)
   if (!item) notFound()
 
   const warehouse = getWarehouseById(item.warehouseId)

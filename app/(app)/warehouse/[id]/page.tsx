@@ -1,7 +1,7 @@
 // app/(app)/warehouse/[id]/page.tsx
 'use client'
 
-import { useState } from 'react'
+import { use, useState } from 'react'
 import { notFound } from 'next/navigation'
 import PageHeader from '@/components/layout/PageHeader'
 import StatusFilterChips from '@/components/item/StatusFilterChips'
@@ -10,13 +10,14 @@ import { getWarehouseById, getCompanyById, getItemsByWarehouse, getItemCountBySt
 import { filterItems } from '@/lib/item-utils'
 import type { ItemStatus } from '@/lib/mock-data'
 
-export default function WarehousePage({ params }: { params: { id: string } }) {
-  const warehouse = getWarehouseById(params.id)
+export default function WarehousePage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = use(params)
+  const warehouse = getWarehouseById(id)
   if (!warehouse) notFound()
 
   const company = getCompanyById(warehouse.companyId)
-  const allItems = getItemsByWarehouse(params.id)
-  const counts = getItemCountByStatus(params.id)
+  const allItems = getItemsByWarehouse(id)
+  const counts = getItemCountByStatus(id)
   const [filter, setFilter] = useState<ItemStatus | null>(null)
   const visibleItems = filterItems(allItems, filter)
 

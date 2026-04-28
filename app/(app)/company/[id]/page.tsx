@@ -4,11 +4,12 @@ import PageHeader from '@/components/layout/PageHeader'
 import WarehouseCard from '@/components/warehouse/WarehouseCard'
 import { getCompanyById, getWarehousesByCompany, getItemCountByStatus } from '@/lib/mock-data'
 
-export default function CompanyPage({ params }: { params: { id: string } }) {
-  const company = getCompanyById(params.id)
+export default async function CompanyPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params
+  const company = getCompanyById(id)
   if (!company) notFound()
 
-  const warehouses = getWarehousesByCompany(params.id)
+  const warehouses = getWarehousesByCompany(id)
 
   return (
     <div>
