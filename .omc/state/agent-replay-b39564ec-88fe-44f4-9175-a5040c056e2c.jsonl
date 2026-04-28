@@ -11,3 +11,4 @@
 {"t":0,"agent":"aa9e42e","agent_type":"general-purpose","event":"agent_stop","success":true,"duration_ms":49828}
 {"t":0,"agent":"a286cb7","agent_type":"general-purpose","event":"agent_stop","success":true,"duration_ms":30096}
 {"t":0,"agent":"ac118ea","agent_type":"general-purpose","event":"agent_stop","success":true,"duration_ms":29588}
+{"t":0,"agent":"ab55720","agent_type":"general-purpose","event":"agent_stop","success":true,"duration_ms":41176}

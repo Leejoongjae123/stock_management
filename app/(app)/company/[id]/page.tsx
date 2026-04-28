@@ -14,7 +14,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ id: st
   return (
     <div>
       <PageHeader title="창고 목록" breadcrumb={company.name} />
-      <div className="px-4 py-4 flex flex-col gap-3">
+      <div className="bg-white">
         {warehouses.map(warehouse => (
           <WarehouseCard
             key={warehouse.id}

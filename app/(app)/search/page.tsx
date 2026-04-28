@@ -14,40 +14,40 @@ export default function SearchPage() {
   return (
     <div className="flex flex-col min-h-full">
       {/* 검색 헤더 */}
-      <div className="sticky top-0 z-40 bg-white border-b border-slate-100 px-4 pt-3 pb-3">
-        <p className="text-xl font-bold text-slate-900 mb-3">검색</p>
-        <div className="flex items-center gap-2 bg-slate-100 rounded-xl px-3 py-2.5">
-          <Search size={16} className="text-slate-400 shrink-0" />
+      <div className="sticky top-0 z-40 bg-white border-b border-zinc-200 px-4 h-12 flex items-center">
+        <div className="flex items-center gap-2 flex-1 bg-zinc-100 px-3 py-2">
+          <Search size={15} className="text-zinc-500 shrink-0" />
           <input
             type="search"
             value={query}
             onChange={e => setQuery(e.target.value)}
-            placeholder="기구명, 브랜드, 고유번호 검색"
-            className="flex-1 bg-transparent text-sm outline-none text-slate-900 placeholder:text-slate-400"
+            placeholder="검색"
+            className="flex-1 bg-transparent text-sm text-zinc-900 placeholder:text-zinc-400 outline-none"
             autoFocus
           />
         </div>
       </div>
 
       {/* 결과 목록 */}
-      <div className="px-4 py-3 flex flex-col gap-2">
+      <div className="bg-white border-b border-zinc-200">
         {query.trim() === '' && (
-          <p className="text-center text-sm text-slate-400 py-16">검색어를 입력하세요</p>
+          <p className="text-center text-sm text-zinc-400 py-20">검색어를 입력하세요</p>
         )}
         {query.trim() !== '' && results.length === 0 && (
-          <p className="text-center text-sm text-slate-400 py-16">검색 결과가 없습니다</p>
+          <p className="text-center text-sm text-zinc-400 py-20">검색 결과가 없습니다</p>
         )}
         {results.map(item => {
           const warehouse = getWarehouseById(item.warehouseId)
           return (
-            <div key={item.id} className="flex flex-col gap-0.5">
-              <p className="text-[11px] text-slate-400 px-1">
+            <div key={item.id}>
+              <p className="text-[10px] text-zinc-500 px-4 pt-3 pb-1 tracking-tight">
                 {warehouse?.name ?? ''}
               </p>
               <ItemRow item={item} />
             </div>
           )
         })}
+        {results.length > 0 && <div className="h-4" />}
       </div>
     </div>
   )

@@ -18,21 +18,21 @@ export default function StatusFilterChips({ total, counts, selected, onChange }:
   ]
 
   return (
-    <div className="flex gap-2 overflow-x-auto no-scrollbar py-0.5">
+    <div className="flex gap-1.5 overflow-x-auto no-scrollbar">
       {chips.map(chip => {
         const active = selected === chip.value
         return (
           <button
             key={chip.label}
             onClick={() => onChange(chip.value)}
-            className={`flex-shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
+            className={`flex-shrink-0 flex items-center gap-1 px-3 py-1.5 text-xs font-semibold tracking-tight border transition ${
               active
-                ? 'bg-green-600 text-white border-green-600'
-                : 'bg-white text-slate-500 border-slate-200'
+                ? 'bg-zinc-900 text-white border-zinc-900'
+                : 'bg-white text-zinc-600 border-zinc-300 hover:border-zinc-900'
             }`}
           >
             {chip.label}
-            <span className={`text-[10px] ${active ? 'text-green-100' : 'text-slate-400'}`}>
+            <span className={`text-[10px] font-normal ${active ? 'text-zinc-400' : 'text-zinc-400'}`}>
               {chip.count}
             </span>
           </button>

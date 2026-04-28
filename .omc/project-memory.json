@@ -98,6 +98,12 @@
   },
   "hotPaths": [
     {
+      "path": "app\\globals.css",
+      "accessCount": 7,
+      "lastAccessed": 1777379089106,
+      "type": "file"
+    },
+    {
       "path": "package.json",
       "accessCount": 6,
       "lastAccessed": 1777373806318,
@@ -116,9 +122,21 @@
       "type": "file"
     },
     {
-      "path": "app\\globals.css",
+      "path": "components\\item\\StatusBadge.tsx",
+      "accessCount": 6,
+      "lastAccessed": 1777379095962,
+      "type": "file"
+    },
+    {
+      "path": "app\\(app)\\item\\[id]\\page.tsx",
+      "accessCount": 6,
+      "lastAccessed": 1777379215489,
+      "type": "file"
+    },
+    {
+      "path": "app\\(app)\\company\\[id]\\page.tsx",
       "accessCount": 5,
-      "lastAccessed": 1777374546176,
+      "lastAccessed": 1777379232386,
       "type": "file"
     },
     {
@@ -128,9 +146,21 @@
       "type": "file"
     },
     {
-      "path": "components\\item\\StatusBadge.tsx",
+      "path": "components\\layout\\BottomTabBar.tsx",
       "accessCount": 4,
-      "lastAccessed": 1777375023654,
+      "lastAccessed": 1777379106157,
+      "type": "file"
+    },
+    {
+      "path": "app\\(auth)\\login\\page.tsx",
+      "accessCount": 4,
+      "lastAccessed": 1777379121580,
+      "type": "file"
+    },
+    {
+      "path": "components\\layout\\PageHeader.tsx",
+      "accessCount": 4,
+      "lastAccessed": 1777379165418,
       "type": "file"
     },
     {
@@ -170,6 +200,60 @@
       "type": "file"
     },
     {
+      "path": "app\\(app)\\warehouse\\[id]\\page.tsx",
+      "accessCount": 3,
+      "lastAccessed": 1777378996052,
+      "type": "file"
+    },
+    {
+      "path": "components\\company\\CompanyCard.tsx",
+      "accessCount": 3,
+      "lastAccessed": 1777379132340,
+      "type": "file"
+    },
+    {
+      "path": "components\\item\\ItemRow.tsx",
+      "accessCount": 3,
+      "lastAccessed": 1777379140492,
+      "type": "file"
+    },
+    {
+      "path": "components\\warehouse\\WarehouseCard.tsx",
+      "accessCount": 3,
+      "lastAccessed": 1777379160865,
+      "type": "file"
+    },
+    {
+      "path": "components\\item\\StatusFilterChips.tsx",
+      "accessCount": 3,
+      "lastAccessed": 1777379169862,
+      "type": "file"
+    },
+    {
+      "path": "app\\(app)\\layout.tsx",
+      "accessCount": 3,
+      "lastAccessed": 1777379178755,
+      "type": "file"
+    },
+    {
+      "path": "app\\(app)\\search\\page.tsx",
+      "accessCount": 3,
+      "lastAccessed": 1777379192913,
+      "type": "file"
+    },
+    {
+      "path": "app\\(app)\\profile\\page.tsx",
+      "accessCount": 3,
+      "lastAccessed": 1777379201499,
+      "type": "file"
+    },
+    {
+      "path": "app\\(app)\\home\\page.tsx",
+      "accessCount": 3,
+      "lastAccessed": 1777379223174,
+      "type": "file"
+    },
+    {
       "path": "next.config.ts",
       "accessCount": 2,
       "lastAccessed": 1777374557270,
@@ -179,30 +263,6 @@
       "path": "docs\\superpowers\\specs\\2026-04-28-item-management-design.md",
       "accessCount": 2,
       "lastAccessed": 1777374929275,
-      "type": "file"
-    },
-    {
-      "path": "components\\layout\\BottomTabBar.tsx",
-      "accessCount": 2,
-      "lastAccessed": 1777375157636,
-      "type": "file"
-    },
-    {
-      "path": "components\\layout\\PageHeader.tsx",
-      "accessCount": 2,
-      "lastAccessed": 1777375157650,
-      "type": "file"
-    },
-    {
-      "path": "app\\(app)\\layout.tsx",
-      "accessCount": 2,
-      "lastAccessed": 1777375348442,
-      "type": "file"
-    },
-    {
-      "path": "app\\(auth)\\login\\page.tsx",
-      "accessCount": 2,
-      "lastAccessed": 1777375480980,
       "type": "file"
     },
     {
@@ -284,64 +344,10 @@
       "type": "file"
     },
     {
-      "path": "components\\warehouse\\WarehouseCard.tsx",
+      "path": "app\\(app)",
       "accessCount": 1,
-      "lastAccessed": 1777378787822,
-      "type": "file"
-    },
-    {
-      "path": "app\\(app)\\company\\[id]\\page.tsx",
-      "accessCount": 1,
-      "lastAccessed": 1777378789431,
-      "type": "file"
-    },
-    {
-      "path": "components\\company\\CompanyCard.tsx",
-      "accessCount": 1,
-      "lastAccessed": 1777378796765,
-      "type": "file"
-    },
-    {
-      "path": "app\\(app)\\home\\page.tsx",
-      "accessCount": 1,
-      "lastAccessed": 1777378798963,
-      "type": "file"
-    },
-    {
-      "path": "components\\item\\StatusFilterChips.tsx",
-      "accessCount": 1,
-      "lastAccessed": 1777378800721,
-      "type": "file"
-    },
-    {
-      "path": "components\\item\\ItemRow.tsx",
-      "accessCount": 1,
-      "lastAccessed": 1777378802708,
-      "type": "file"
-    },
-    {
-      "path": "app\\(app)\\warehouse\\[id]\\page.tsx",
-      "accessCount": 1,
-      "lastAccessed": 1777378805741,
-      "type": "file"
-    },
-    {
-      "path": "app\\(app)\\item\\[id]\\page.tsx",
-      "accessCount": 1,
-      "lastAccessed": 1777378817462,
-      "type": "file"
-    },
-    {
-      "path": "app\\(app)\\search\\page.tsx",
-      "accessCount": 1,
-      "lastAccessed": 1777378822968,
-      "type": "file"
-    },
-    {
-      "path": "app\\(app)\\profile\\page.tsx",
-      "accessCount": 1,
-      "lastAccessed": 1777378831226,
-      "type": "file"
+      "lastAccessed": 1777379005640,
+      "type": "directory"
     }
   ],
   "userDirectives": []

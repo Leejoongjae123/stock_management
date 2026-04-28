@@ -16,10 +16,11 @@ html, body {
   height: 100%;
   margin: 0;
   padding: 0;
-  background: #f8fafc;
-  color: #0f172a;
+  background: #f1f1f1;
+  color: #18181b;
   font-family: var(--font-geist-sans), system-ui, sans-serif;
   -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
 }
 
 /* 모바일 최대 너비 센터 정렬 */
@@ -28,5 +29,14 @@ html, body {
   margin: 0 auto;
   min-height: 100dvh;
   position: relative;
-  background: #f8fafc;
+  background: #f1f1f1;
+}
+
+/* 스크롤바 숨기기 (모바일) */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

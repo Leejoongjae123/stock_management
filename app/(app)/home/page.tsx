@@ -4,12 +4,12 @@ import { companies, getWarehousesByCompany, getItemsByWarehouse } from '@/lib/mo
 
 export default function HomePage() {
   return (
-    <div className="px-4 py-5">
-      <div className="mb-5">
-        <h2 className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-0.5">내 회사 목록</h2>
-        <p className="text-xl font-bold text-slate-900">창고 관리</p>
+    <div>
+      <div className="bg-white border-b border-zinc-200 px-4 pt-6 pb-4">
+        <p className="text-[10px] font-semibold text-zinc-500 uppercase tracking-wider">내 회사 목록</p>
+        <h1 className="text-xl font-bold text-zinc-900 mt-1 tracking-tight">창고 관리</h1>
       </div>
-      <div className="flex flex-col gap-3">
+      <div className="bg-white">
         {companies.map(company => {
           const warehouses = getWarehousesByCompany(company.id)
           const itemCount = warehouses.reduce(

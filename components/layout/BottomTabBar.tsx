@@ -13,24 +13,36 @@ const tabs = [
 export default function BottomTabBar() {
   const pathname = usePathname()
 
+  const isActive = (href: string) => {
+    if (href === '/home') {
+      return pathname === '/home' || pathname.startsWith('/company') || pathname.startsWith('/warehouse') || pathname.startsWith('/item')
+    }
+    return pathname === href
+  }
+
   return (
     <nav
-      className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white border-t border-slate-200 z-50"
+      className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white border-t border-zinc-200 z-50"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
-      <div className="flex">
+      <div className="flex h-14">
         {tabs.map(({ href, label, Icon }) => {
-          const active = pathname === href || (href === '/home' && pathname.startsWith('/company')) || (href === '/home' && pathname.startsWith('/warehouse')) || (href === '/home' && pathname.startsWith('/item'))
+          const active = isActive(href)
           return (
             <Link
               key={href}
               href={href}
-              className={`flex-1 flex flex-col items-center gap-0.5 py-2.5 text-xs font-medium transition-colors ${
-                active ? 'text-green-600' : 'text-slate-400'
-              }`}
+              className="flex-1 flex flex-col items-center justify-center gap-0.5 relative"
             >
-              <Icon size={22} strokeWidth={active ? 2.5 : 1.75} />
-              {label}
+              <span className={active ? 'text-zinc-900' : 'text-zinc-400'}>
+                <Icon size={20} strokeWidth={active ? 2 : 1.5} />
+              </span>
+              <span className={`text-[10px] font-medium ${active ? 'text-zinc-900' : 'text-zinc-400'}`}>
+                {label}
+              </span>
+              {active && (
+                <span className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-0.5 bg-zinc-900 rounded-full" />
+              )}
             </Link>
           )
         })}
