@@ -1,11 +1,10 @@
 'use client'
 
-import { useState, useRef, useEffect } from 'react'
-import type { ItemStatus } from '@/lib/mock-data'
+import React, { useState, useRef, useEffect } from 'react'
 import type { FilterOptions } from '@/lib/item-utils'
 import { getUniqueBrands, getUniqueLocations } from '@/lib/item-utils'
 import type { Item } from '@/lib/mock-data'
-import { ChevronDown, X, Filter } from 'lucide-react'
+import { SlidersHorizontal, ChevronDown, X } from 'lucide-react'
 
 interface ItemFiltersProps {
   items: Item[]
@@ -19,7 +18,6 @@ export default function ItemFilters({ items, filters, onChange }: ItemFiltersPro
   const [openDropdown, setOpenDropdown] = useState<string | null>(null)
   const dropdownRef = useRef<HTMLDivElement>(null)
 
-  // Close dropdown on outside click
   useEffect(() => {
     function handleClick(e: MouseEvent) {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
@@ -30,155 +28,248 @@ export default function ItemFilters({ items, filters, onChange }: ItemFiltersPro
     return () => document.removeEventListener('mousedown', handleClick)
   }, [])
 
-  const hasActiveFilters = !!(
-    filters.brand || filters.location || filters.dateFrom || filters.dateTo || filters.hasMemo || filters.outboundOnly
-  )
+  const activeFilters: { label: string; key: keyof FilterOptions; value: string | boolean | null }[] = [
+    filters.status ? { label: filters.status, key: 'status', value: filters.status } : null,
+    filters.brand ? { label: filters.brand, key: 'brand', value: filters.brand } : null,
+    filters.location ? { label: filters.location, key: 'location', value: filters.location } : null,
+    filters.hasMemo ? { label: '메모있음', key: 'hasMemo', value: filters.hasMemo } : null,
+    filters.outboundOnly ? { label: '출고예정', key: 'outboundOnly', value: filters.outboundOnly } : null,
+    filters.dateFrom ? { label: `${filters.dateFrom}`, key: 'dateFrom', value: filters.dateFrom } : null,
+    filters.dateTo ? { label: `~ ${filters.dateTo}`, key: 'dateTo', value: filters.dateTo } : null,
+  ].filter(Boolean) as { label: string; key: keyof FilterOptions; value: string | boolean | null }[]
+
+  function removeFilter(key: keyof FilterOptions, value?: string | boolean | null) {
+    const next = { ...filters }
+    if (key === 'status') next.status = null
+    else if (key === 'brand') next.brand = null
+    else if (key === 'location') next.location = null
+    else if (key === 'hasMemo') next.hasMemo = undefined
+    else if (key === 'outboundOnly') next.outboundOnly = undefined
+    else if (key === 'dateFrom') next.dateFrom = null
+    else if (key === 'dateTo') next.dateTo = null
+    onChange(next)
+  }
 
   function setFilter(key: keyof FilterOptions, value: FilterOptions[keyof FilterOptions]) {
     onChange({ ...filters, [key]: value })
   }
 
-  function reset() {
-    onChange({ status: filters.status, query: filters.query })
+  function resetAll() {
+    onChange({})
   }
 
-  function Dropdown({ label, value, options, paramKey }: {
-    label: string
-    value: string | null | undefined
-    options: string[]
-    paramKey: 'brand' | 'location'
-  }) {
-    const isOpen = openDropdown === paramKey
-    return (
-      <div className="relative" ref={isOpen ? dropdownRef : undefined}>
-        <button
-          type="button"
-          onClick={() => setOpenDropdown(isOpen ? null : paramKey)}
-          className={`flex items-center gap-1 px-3 py-1.5 text-xs font-medium border transition ${
-            value
-              ? 'bg-zinc-900 text-white border-zinc-900'
-              : 'bg-white text-zinc-600 border-zinc-300 hover:border-zinc-900'
-          }`}
-        >
-          {label}: {value || '전체'}
-          <ChevronDown size={12} className={isOpen ? 'rotate-180' : ''} />
-        </button>
-        {isOpen && (
-          <div className="absolute top-full left-0 mt-1 w-44 bg-white border border-zinc-200 z-50 max-h-48 overflow-y-auto">
-            <button
-              onClick={() => { setFilter(paramKey, null); setOpenDropdown(null) }}
-              className="w-full text-left px-3 py-2 text-xs text-zinc-500 hover:bg-zinc-50 hover:text-zinc-900"
-            >
-              전체
-            </button>
-            {options.map(opt => (
-              <button
-                key={opt}
-                onClick={() => { setFilter(paramKey, opt); setOpenDropdown(null) }}
-                className={`w-full text-left px-3 py-2 text-xs hover:bg-zinc-50 ${value === opt ? 'text-zinc-900 font-semibold' : 'text-zinc-600'}`}
-              >
-                {opt}
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
-    )
-  }
+  // Status option display
+  const statusOptions = [
+    { label: '전체', value: null },
+    { label: '보관중', value: '보관중' },
+    { label: '출고예정', value: '출고예정' },
+    { label: '수리중', value: '수리중' },
+  ]
 
   return (
     <div className="bg-white border-b border-zinc-200">
-      {/* Filter bar */}
-      <div className="px-4 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
-        {/* Status filters */}
-        {(['전체', '보관중', '출고예정', '수리중'] as const).map(label => {
-          const val = label === '전체' ? null : label
-          const active = filters.status === val
+      {/* Main filter bar — no visible scrollbar */}
+      <div
+        className="flex items-center gap-2 px-4 py-2.5 overflow-x-auto"
+        style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+      >
+        {/* Filter icon */}
+        <div className="flex items-center gap-1.5 shrink-0">
+          <SlidersHorizontal size={14} className="text-zinc-400" />
+        </div>
+
+        {/* Status tabs */}
+        {statusOptions.map(opt => {
+          const active = filters.status === opt.value
           return (
             <button
-              key={label}
-              onClick={() => setFilter('status', val)}
-              className={`flex-shrink-0 px-3 py-1.5 text-xs font-semibold border transition ${
+              key={opt.label}
+              onClick={() => setFilter('status', opt.value as FilterOptions['status'])}
+              className={`shrink-0 h-7 px-3 text-[11px] font-medium rounded-full border transition ${
                 active
                   ? 'bg-zinc-900 text-white border-zinc-900'
-                  : 'bg-white text-zinc-600 border-zinc-300 hover:border-zinc-900'
+                  : 'bg-white text-zinc-500 border-zinc-200 hover:border-zinc-400'
               }`}
             >
-              {label}
+              {opt.label}
             </button>
           )
         })}
 
-        <div className="w-px h-5 bg-zinc-300 mx-1 shrink-0" />
+        <div className="w-px h-4 bg-zinc-200 shrink-0 mx-0.5" />
 
-        <Dropdown label="브랜드" value={filters.brand} options={brands} paramKey="brand" />
-        <Dropdown label="위치" value={filters.location} options={locations} paramKey="location" />
+        {/* Brand dropdown */}
+        <FilterDropdown
+          label="브랜드"
+          value={filters.brand}
+          options={brands}
+          isOpen={openDropdown === 'brand'}
+          onToggle={() => setOpenDropdown(openDropdown === 'brand' ? null : 'brand')}
+          onSelect={v => { setFilter('brand', v); setOpenDropdown(null) }}
+          ref={openDropdown === 'brand' ? dropdownRef : undefined}
+        />
 
-        <div className="w-px h-5 bg-zinc-300 mx-1 shrink-0" />
+        {/* Location dropdown */}
+        <FilterDropdown
+          label="위치"
+          value={filters.location}
+          options={locations}
+          isOpen={openDropdown === 'location'}
+          onToggle={() => setOpenDropdown(openDropdown === 'location' ? null : 'location')}
+          onSelect={v => { setFilter('location', v); setOpenDropdown(null) }}
+          ref={openDropdown === 'location' ? dropdownRef : undefined}
+        />
 
-        {/* Memo toggle */}
+        {/* More filters toggle */}
         <button
-          onClick={() => setFilter('hasMemo', filters.hasMemo ? undefined : true)}
-          className={`flex-shrink-0 px-3 py-1.5 text-xs font-medium border transition ${
-            filters.hasMemo
+          onClick={() => setOpenDropdown(openDropdown === 'more' ? null : 'more')}
+          className={`shrink-0 h-7 px-3 text-[11px] font-medium rounded-full border transition flex items-center gap-1 ${
+            filters.hasMemo || filters.outboundOnly || filters.dateFrom || filters.dateTo
               ? 'bg-zinc-900 text-white border-zinc-900'
-              : 'bg-white text-zinc-600 border-zinc-300 hover:border-zinc-900'
+              : 'bg-white text-zinc-500 border-zinc-200 hover:border-zinc-400'
           }`}
         >
-          메모있음
+          더보기
+          <ChevronDown size={11} className={openDropdown === 'more' ? 'rotate-180' : ''} />
         </button>
 
-        {/* Outbound toggle */}
-        <button
-          onClick={() => setFilter('outboundOnly', filters.outboundOnly ? undefined : true)}
-          className={`flex-shrink-0 px-3 py-1.5 text-xs font-medium border transition ${
-            filters.outboundOnly
-              ? 'bg-zinc-900 text-white border-zinc-900'
-              : 'bg-white text-zinc-600 border-zinc-300 hover:border-zinc-900'
-          }`}
-        >
-          출고예정
-        </button>
+        {/* More filters panel */}
+        {openDropdown === 'more' && (
+          <div ref={dropdownRef} className="absolute top-full left-4 mt-1 w-52 bg-white border border-zinc-200 shadow-lg z-50 p-3">
+            <div className="mb-3">
+              <p className="text-[10px] font-semibold text-zinc-400 uppercase tracking-wider mb-2">입고일</p>
+              <div className="flex items-center gap-1.5">
+                <input
+                  type="date"
+                  value={filters.dateFrom ?? ''}
+                  onChange={e => setFilter('dateFrom', e.target.value || null)}
+                  className="flex-1 h-8 px-2 text-xs border border-zinc-200 text-zinc-900 outline-none focus:border-zinc-400 bg-white rounded"
+                />
+                <span className="text-zinc-300 text-xs">~</span>
+                <input
+                  type="date"
+                  value={filters.dateTo ?? ''}
+                  onChange={e => setFilter('dateTo', e.target.value || null)}
+                  className="flex-1 h-8 px-2 text-xs border border-zinc-200 text-zinc-900 outline-none focus:border-zinc-400 bg-white rounded"
+                />
+              </div>
+            </div>
+            <div className="flex gap-2">
+              <button
+                onClick={() => { setFilter('hasMemo', filters.hasMemo ? undefined : true); setOpenDropdown(null) }}
+                className={`flex-1 h-8 text-xs rounded border transition ${
+                  filters.hasMemo
+                    ? 'bg-zinc-900 text-white border-zinc-900'
+                    : 'bg-white text-zinc-600 border-zinc-200 hover:border-zinc-400'
+                }`}
+              >
+                메모있음
+              </button>
+              <button
+                onClick={() => { setFilter('outboundOnly', filters.outboundOnly ? undefined : true); setOpenDropdown(null) }}
+                className={`flex-1 h-8 text-xs rounded border transition ${
+                  filters.outboundOnly
+                    ? 'bg-zinc-900 text-white border-zinc-900'
+                    : 'bg-white text-zinc-600 border-zinc-200 hover:border-zinc-400'
+                }`}
+              >
+                출고예정
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Spacer */}
+        <div className="flex-1" />
 
         {/* Reset */}
-        {hasActiveFilters && (
+        {activeFilters.length > 0 && (
           <button
-            onClick={reset}
-            className="flex-shrink-0 flex items-center gap-1 px-2 py-1.5 text-xs text-zinc-400 hover:text-zinc-900 transition ml-auto"
+            onClick={resetAll}
+            className="shrink-0 flex items-center gap-1 h-7 px-2 text-[11px] text-zinc-400 hover:text-zinc-900 transition"
           >
-            <X size={12} />
+            <X size={11} />
             초기화
           </button>
         )}
       </div>
 
-      {/* Date range row */}
-      {(filters.dateFrom || filters.dateTo || hasActiveFilters) && (
-        <div className="px-4 pb-2.5 flex items-center gap-2">
-          <span className="text-[10px] text-zinc-500 shrink-0">입고일</span>
-          <input
-            type="date"
-            value={filters.dateFrom ?? ''}
-            onChange={e => setFilter('dateFrom', e.target.value || null)}
-            className="flex-1 h-7 px-2 text-xs border border-zinc-300 text-zinc-900 outline-none focus:border-zinc-900 bg-white"
-          />
-          <span className="text-zinc-400">~</span>
-          <input
-            type="date"
-            value={filters.dateTo ?? ''}
-            onChange={e => setFilter('dateTo', e.target.value || null)}
-            className="flex-1 h-7 px-2 text-xs border border-zinc-300 text-zinc-900 outline-none focus:border-zinc-900 bg-white"
-          />
-          {(filters.dateFrom || filters.dateTo) && (
-            <button
-              onClick={() => { setFilter('dateFrom', null); setFilter('dateTo', null) }}
-              className="p-1 text-zinc-400 hover:text-zinc-900"
+      {/* Active filter badges */}
+      {activeFilters.length > 0 && (
+        <div className="px-4 pb-2.5 flex flex-wrap gap-1.5">
+          {activeFilters.map(af => (
+            <span
+              key={af.key + String(af.value)}
+              className="inline-flex items-center gap-1 h-6 pl-2.5 pr-1.5 bg-zinc-100 text-zinc-600 text-[10px] font-medium rounded-full"
             >
-              <X size={12} />
-            </button>
-          )}
+              {af.label}
+              <button
+                onClick={() => removeFilter(af.key, af.value)}
+                className="w-4 h-4 flex items-center justify-center text-zinc-400 hover:text-zinc-900 transition rounded-full hover:bg-zinc-200"
+              >
+                <X size={9} />
+              </button>
+            </span>
+          ))}
         </div>
       )}
     </div>
   )
 }
+
+interface FilterDropdownProps {
+  label: string
+  value: string | null | undefined
+  options: string[]
+  isOpen: boolean
+  onToggle: () => void
+  onSelect: (v: string | null) => void
+}
+
+const FilterDropdown = React.forwardRef<HTMLDivElement, FilterDropdownProps>(
+  ({ label, value, options, isOpen, onToggle, onSelect }, ref) => {
+    return (
+      <div className="relative shrink-0" ref={ref}>
+        <button
+          type="button"
+          onClick={onToggle}
+          className={`h-7 px-3 text-[11px] font-medium rounded-full border transition flex items-center gap-1 ${
+            value
+              ? 'bg-zinc-900 text-white border-zinc-900'
+              : 'bg-white text-zinc-500 border-zinc-200 hover:border-zinc-400'
+          }`}
+        >
+          {label}
+          {value ? `: ${value}` : ''}
+          <ChevronDown size={10} className={isOpen ? 'rotate-180' : ''} />
+        </button>
+        {isOpen && (
+          <div className="absolute top-full left-0 mt-1 w-40 bg-white border border-zinc-200 shadow-lg z-50 overflow-hidden">
+            <button
+              onClick={() => onSelect(null)}
+              className="w-full text-left px-3 py-2 text-[11px] text-zinc-400 hover:bg-zinc-50 hover:text-zinc-900 transition border-b border-zinc-100"
+            >
+              전체
+            </button>
+            <div className="max-h-44 overflow-y-auto py-1">
+              {options.map(opt => (
+                <button
+                  key={opt}
+                  onClick={() => onSelect(opt)}
+                  className={`w-full text-left px-3 py-1.5 text-[11px] transition ${
+                    value === opt
+                      ? 'bg-zinc-900 text-white'
+                      : 'text-zinc-600 hover:bg-zinc-50'
+                  }`}
+                >
+                  {opt}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    )
+  }
+)
+FilterDropdown.displayName = 'FilterDropdown'
