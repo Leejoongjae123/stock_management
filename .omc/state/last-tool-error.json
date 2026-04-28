@@ -1,7 +1,7 @@
 {
   "tool_name": "Bash",
-  "tool_input_preview": "{\"command\":\"cd \\\"D:\\\\000.FrontEnd\\\\270.item_management\\\" && npx tsc --noEmit 2>&1\",\"timeout\":60000,\"description\":\"TypeScript type check\"}",
-  "error": "Exit code 2\ncomponents/item/ItemFilters.tsx(114,31): error TS2322: Type 'string | null | undefined' is not assignable to type 'string | null'.\r\n  Type 'undefined' is not assignable to type 'string | null'.\r\ncomponents/item/ItemFilters.tsx(115,30): error TS2322: Type 'string | null | undefined' is not assignable to type 'string | null'.\r\n  Type 'undefined' is not assignable to type 'string | null'.",
-  "timestamp": "2026-04-28T12:29:41.201Z",
+  "tool_input_preview": "{\"command\":\"ls \\\"D:\\\\000.FrontEnd\\\\270.item_management\\\\app\\\\(app)\\\\company\\\\[id]\\\\add\\\\\\\"\",\"description\":\"Check if add directory exists\"}",
+  "error": "Exit code 2\n/usr/bin/bash: eval: line 1: unexpected EOF while looking for matching `\"'",
+  "timestamp": "2026-04-28T12:34:15.961Z",
   "retry_count": 1
 }

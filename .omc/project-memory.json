@@ -98,15 +98,21 @@
   },
   "hotPaths": [
     {
+      "path": "lib\\mock-data.ts",
+      "accessCount": 9,
+      "lastAccessed": 1777379605662,
+      "type": "file"
+    },
+    {
       "path": "app\\globals.css",
       "accessCount": 7,
       "lastAccessed": 1777379089106,
       "type": "file"
     },
     {
-      "path": "lib\\mock-data.ts",
+      "path": "app\\(app)\\company\\[id]\\page.tsx",
       "accessCount": 7,
-      "lastAccessed": 1777379293668,
+      "lastAccessed": 1777379621539,
       "type": "file"
     },
     {
@@ -137,12 +143,6 @@
       "path": "components\\item\\ItemFilters.tsx",
       "accessCount": 6,
       "lastAccessed": 1777379532907,
-      "type": "file"
-    },
-    {
-      "path": "app\\(app)\\company\\[id]\\page.tsx",
-      "accessCount": 5,
-      "lastAccessed": 1777379232386,
       "type": "file"
     },
     {
@@ -287,6 +287,12 @@
       "path": "C:\\Users\\Jay\\.claude\\plugins\\cache\\claude-plugins-official\\superpowers\\5.0.7\\skills\\subagent-driven-development\\code-quality-reviewer-prompt.md",
       "accessCount": 2,
       "lastAccessed": 1777378733742,
+      "type": "file"
+    },
+    {
+      "path": "app\\(app)\\company\\[id]\\add\\page.tsx",
+      "accessCount": 2,
+      "lastAccessed": 1777379645151,
       "type": "file"
     },
     {

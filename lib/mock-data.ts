@@ -32,7 +32,8 @@ export const companies: Company[] = [
   { id: 'c3', name: '현대중공업' },
 ]
 
-export const warehouses: Warehouse[] = [
+// Mutable — managed in-memory for mock
+let warehouses: Warehouse[] = [
   { id: 'w1', name: 'A동 창고', companyId: 'c1' },
   { id: 'w2', name: 'B동 창고', companyId: 'c1' },
   { id: 'w3', name: '외부 야적장', companyId: 'c1' },
@@ -84,4 +85,16 @@ export function getItemCountByStatus(warehouseId: string) {
     출고예정: warehouseItems.filter(i => i.status === '출고예정').length,
     수리중: warehouseItems.filter(i => i.status === '수리중').length,
   }
+}
+
+// Mutations — for mock UI demo only
+let nextWarehouseId = 7
+export function addWarehouse(name: string, companyId: string): Warehouse {
+  const warehouse: Warehouse = {
+    id: `w${nextWarehouseId++}`,
+    name,
+    companyId,
+  }
+  warehouses = [...warehouses, warehouse]
+  return warehouse
 }
